@@ -9,6 +9,7 @@ License:	LGPL v2.1+
 Group:		Libraries
 Source0:	https://github.com/vapoursynth/vs-imwri/archive/R%{version}/vs-imwri-R%{version}.tar.gz
 # Source0-md5:	0991a8b6910b6890e27bfcbf81dd6779
+Patch0:		vs-imwri-plugindir.patch
 URL:		https://github.com/vapoursynth/vs-imwri
 # built with HDRI support
 BuildRequires:	ImageMagick-c++-devel >= 1:7
@@ -20,6 +21,9 @@ BuildRequires:	meson >= 0.51
 BuildRequires:	ninja >= 1.5
 BuildRequires:	pkgconfig
 BuildRequires:	vapoursynth-devel >= 55
+%ifarch %{ix86}
+Requires:	cpuinfo(sse2)
+%endif
 Requires:	vapoursynth >= 55
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -33,6 +37,7 @@ zapisywać wiele formatów obrazów.
 
 %prep
 %setup -q -n vs-imwri-R%{version}
+%patch -P0 -p1
 
 %build
 %meson
@@ -50,4 +55,4 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc docs/imwri.rst
-%attr(755,root,root) %{_libdir}/vapoursynth/libimwri.so
+%{py3_sitedir}/vapoursynth/plugins/imwri.so

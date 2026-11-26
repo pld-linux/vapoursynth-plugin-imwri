@@ -1,0 +1,12 @@
+--- /home/comp/rpm/BUILD/vapoursynth-plugin-imwri-2-build/vs-imwri-R2/meson.build.orig	2021-10-24 13:00:15.000000000 +0200
++++ /home/comp/rpm/BUILD/vapoursynth-plugin-imwri-2-build/vs-imwri-R2/meson.build	2026-11-26 22:24:48.740512157 +0100
+@@ -19,7 +19,8 @@ deps = [
+   dependency('Magick++', static: static, version: '>=7.0.0')
+ ]
+ 
+-install_dir = vapoursynth_dep.get_variable(pkgconfig: 'libdir') / 'vapoursynth'
++py = import('python').find_installation(pure: false)
++install_dir = py.get_install_dir() / 'vapoursynth/plugins'
+ 
+ sources = [
+   'src/imwri.cpp',
